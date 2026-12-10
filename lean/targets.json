@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020646-9AAD-AlexanderssonJalQuemenerMultisetRookEulerian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ be a Ferrers board with $1\\le\\lambda_1\\le\\cdots\\le\\lambda_n$. Let $\\alpha=(\\alpha_1,\\ldots,\\alpha_k)$ be any vector of nonnegative integers with $\\sum_{c=1}^k\\alpha_c=n$. Write $W(\\lambda,\\alpha)$ for the set of words $w=(w_1,\\ldots,w_n)$ having exactly $\\alpha_c$ occurrences of each letter $c\\in\\{1,\\ldots,k\\}$, with $1\\le w_i\\le\\lambda_i$ for every $i$. Let $\\operatorname{asc}(w)=\\#\\{i:1\\le i<n,\\ w_i<w_{i+1}\\}$ and define\n$$\nR(\\lambda,\\alpha;t)=\\sum_{w\\in W(\\lambda,\\alpha)}t^{\\operatorname{asc}(w)},\\qquad\nR_j(\\lambda,\\alpha;t)=\\sum_{\\substack{w\\in W(\\lambda,\\alpha)\\\\ w_1=j}}t^{\\operatorname{asc}(w)}.\n$$\nFor every such $\\lambda$ and $\\alpha$, does $R(\\lambda,\\alpha;t)$ split over $\\mathbb R$ and do the nonzero polynomials in the sequence\n$$\nR_{\\lambda_1}(\\lambda,\\alpha;t),\\ R_{\\lambda_1-1}(\\lambda,\\alpha;t),\\ \\ldots,\\ R_1(\\lambda,\\alpha;t)\n$$\nform an interlacing sequence in the sense of Definitions 8 and 9?",
+          "title": "Multiset rook-Eulerian real-rootedness and interlacing on Ferrers boards (Alexandersson–Jal–Quemener, Conjecture 28)",
+          "value": "The conjecture asks whether the real-rootedness of multiset Eulerian polynomials on rectangles and the interlacing of their refinements persist under Ferrers row bounds."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，Ferrers 棋盘的行长 $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ 满足 $1\\le\\lambda_1\\le\\cdots\\le\\lambda_n$。设 $\\alpha=(\\alpha_1,\\ldots,\\alpha_k)$ 是任意满足 $\\sum_{c=1}^k\\alpha_c=n$ 的非负整数向量。记 $W(\\lambda,\\alpha)$ 为所有符合给定重数和行长限制的字 $w=(w_1,\\ldots,w_n)$ 的集合。每个字母 $c\\in\\{1,\\ldots,k\\}$ 恰好出现 $\\alpha_c$ 次，且每个位置都有 $1\\le w_i\\le\\lambda_i$。令 $\\operatorname{asc}(w)=\\#\\{i:1\\le i<n,\\ w_i<w_{i+1}\\}$，并定义\n$$\nR(\\lambda,\\alpha;t)=\\sum_{w\\in W(\\lambda,\\alpha)}t^{\\operatorname{asc}(w)},\\qquad\nR_j(\\lambda,\\alpha;t)=\\sum_{\\substack{w\\in W(\\lambda,\\alpha)\\\\ w_1=j}}t^{\\operatorname{asc}(w)}.\n$$\n对所有这样的 $\\lambda$ 和 $\\alpha$，$R(\\lambda,\\alpha;t)$ 是否在 $\\mathbb R$ 上分裂，并且序列\n$$\nR_{\\lambda_1}(\\lambda,\\alpha;t),\\ R_{\\lambda_1-1}(\\lambda,\\alpha;t),\\ \\ldots,\\ R_1(\\lambda,\\alpha;t)\n$$\n中的非零多项式是否按原文定义 8 和 9 构成交错序列？",
+          "title": "Ferrers 棋盘上多重集车欧拉多项式的实根性与交错性（Alexandersson–Jal–Quemener 猜想 28）",
+          "value": "猜想询问矩形棋盘上多重集欧拉多项式的实根性以及首字母细分多项式的交错性，是否在一般 Ferrers 行长约束下仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Per Alexandersson",
+          "Aryaman Jal",
+          "Maena Quemener"
+        ],
+        "locator": "§3.3, Conjecture 28 and (14), printed and PDF p. 12, both the real-rootedness and interlacing assertions.",
+        "path": "README.md",
+        "prior_credit": "The authors cite Simion for full-polynomial real-rootedness on rectangular boards and Ma–Pan, Theorem 1.11, for the rectangular interlacing assertion. The fixed TrureTuring revision records a refutation of the conjunction via interlacing and an independent refutation of the full-polynomial clause.",
+        "revision": "ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
+        "sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b"
+      },
+      "state": "preparing",
+      "target_digest": "1baa80d5ec6eb919473e901fae098769d7c372004ec8293346aa254ce668008f"
+    }
+  }
 }

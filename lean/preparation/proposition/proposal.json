@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ be a Ferrers board with $1\\le\\lambda_1\\le\\cdots\\le\\lambda_n$. Let $\\alpha=(\\alpha_1,\\ldots,\\alpha_k)$ be any vector of nonnegative integers with $\\sum_{c=1}^k\\alpha_c=n$.",
+      "id": "straight-ferrers-and-content",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (lam : Fin n → ℕ) (α : Fin k → ℕ) (hn : 0 < n),\n    (∀ i, 0 < lam i) → Monotone lam → (∑ c, α c) = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W(\\lambda,\\alpha)$ for the set of words $w=(w_1,\\ldots,w_n)$ having exactly $\\alpha_c$ occurrences of each letter $c\\in\\{1,\\ldots,k\\}$, with $1\\le w_i\\le\\lambda_i$ for every $i$.",
+      "id": "admissible-words",
+      "lean_fragment": "def MultisetRookEulerian.W {n k : ℕ} (lam : Fin n → ℕ) (α : Fin k → ℕ) :\n    Finset (List ℕ) :=\n  (((List.finRange k).flatMap\n    (fun c => List.replicate (α c) (c.val + 1))).permutations'.toFinset).filter\n    (fun w => ∀ i : Fin n, 0 < w.getD i.val 0 ∧ w.getD i.val 0 ≤ lam i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{asc}(w)=\\#\\{i:1\\le i<n,\\ w_i<w_{i+1}\\}$ and define",
+      "id": "strict-adjacent-ascents",
+      "lean_fragment": "def MultisetRookEulerian.asc (w : List ℕ) : ℕ :=\n  ((Finset.range (w.length - 1)).filter (fun i => w.getD i 0 < w.getD (i + 1) 0)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R(\\lambda,\\alpha;t)=\\sum_{w\\in W(\\lambda,\\alpha)}t^{\\operatorname{asc}(w)},\\qquad",
+      "id": "full-word-sum",
+      "lean_fragment": "noncomputable def MultisetRookEulerian.R {n k : ℕ} (lam : Fin n → ℕ)\n    (α : Fin k → ℕ) : ℝ[X] :=\n  ∑ w ∈ MultisetRookEulerian.W lam α, X ^ MultisetRookEulerian.asc w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_j(\\lambda,\\alpha;t)=\\sum_{\\substack{w\\in W(\\lambda,\\alpha)\\\\ w_1=j}}t^{\\operatorname{asc}(w)}.",
+      "id": "first-letter-refinement",
+      "lean_fragment": "noncomputable def MultisetRookEulerian.Rj {n k : ℕ} (lam : Fin n → ℕ)\n    (α : Fin k → ℕ) (j : ℕ) : ℝ[X] :=\n  ∑ w ∈ (MultisetRookEulerian.W lam α).filter (fun w => w.getD 0 0 = j),\n    X ^ MultisetRookEulerian.asc w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $\\lambda$ and $\\alpha$, does $R(\\lambda,\\alpha;t)$ split over $\\mathbb R$",
+      "id": "full-real-rootedness",
+      "lean_fragment": "      (MultisetRookEulerian.R lam α).Splits ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $\\lambda$ and $\\alpha$, does $R(\\lambda,\\alpha;t)$ split over $\\mathbb R$ and do the nonzero polynomials in the sequence\n$$\nR_{\\lambda_1}(\\lambda,\\alpha;t),\\ R_{\\lambda_1-1}(\\lambda,\\alpha;t),\\ \\ldots,\\ R_1(\\lambda,\\alpha;t)\n$$\nform an interlacing sequence in the sense of Definitions 8 and 9?",
+      "id": "descending-all-pairs",
+      "lean_fragment": "      ∀ p q : ℕ, 1 ≤ q → q < p → p ≤ lam ⟨0, hn⟩ →\n        MultisetRookEulerian.Rj lam α p ≠ 0 → MultisetRookEulerian.Rj lam α q ≠ 0 →\n        MultisetRookEulerian.Interlaces\n          (MultisetRookEulerian.Rj lam α p) (MultisetRookEulerian.Rj lam α q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $f\\preceq g$, both polynomials must have positive leading coefficients and only real nonpositive roots. Their degrees satisfy $\\deg g=\\deg f$ or $\\deg g=\\deg f+1$. In decreasing order with multiplicity, the roots $a_i$ of $f$ and $b_i$ of $g$ satisfy $a_i\\le b_i$ whenever $a_i$ exists and $b_{i+1}\\le a_i$ whenever both entries exist.",
+      "id": "interlacing-root-order",
+      "lean_fragment": "noncomputable def MultisetRookEulerian.Interlaces (f g : ℝ[X]) : Prop :=\n  0 < f.leadingCoeff ∧ 0 < g.leadingCoeff ∧ f.Splits ∧ g.Splits ∧\n    (∀ x ∈ f.roots, x ≤ 0) ∧ (∀ x ∈ g.roots, x ≤ 0) ∧\n    (g.natDegree = f.natDegree ∨ g.natDegree = f.natDegree + 1) ∧\n    ∀ i : ℕ, i < f.roots.card →\n      (f.roots.sort (· ≥ ·)).getD i 0 ≤ (g.roots.sort (· ≥ ·)).getD i 0 ∧\n      (i + 1 < g.roots.card →\n        (g.roots.sort (· ≥ ·)).getD (i + 1) 0 ≤ (f.roots.sort (· ≥ ·)).getD i 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts distinct admissible words by strict adjacent ascents and expresses both full-polynomial real-rootedness and all-pairs interlacing of the nonzero refinements in descending first-letter order.",
+      "credit": "Per Alexandersson, Aryaman Jal and Maena Quemener proposed both assertions in Conjecture 28. Their rectangular precedents are due to Rodica Simion for real-rootedness and to Ma and Pan for interlacing. Trureturing later recorded counterexamples to both assertions.",
+      "motivation": "The authors ask whether the real-rootedness of multiset Eulerian polynomials and the interlacing of first-letter refinements on rectangular boards survive arbitrary straight Ferrers row bounds.",
+      "statement": "Let $n\\ge 1$ and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ be a Ferrers board with $1\\le\\lambda_1\\le\\cdots\\le\\lambda_n$. Let $\\alpha=(\\alpha_1,\\ldots,\\alpha_k)$ be any vector of nonnegative integers with $\\sum_{c=1}^k\\alpha_c=n$. Write $W(\\lambda,\\alpha)$ for the set of words $w=(w_1,\\ldots,w_n)$ having exactly $\\alpha_c$ occurrences of each letter $c\\in\\{1,\\ldots,k\\}$, with $1\\le w_i\\le\\lambda_i$ for every $i$. Let $\\operatorname{asc}(w)=\\#\\{i:1\\le i<n,\\ w_i<w_{i+1}\\}$ and define\n$$\nR(\\lambda,\\alpha;t)=\\sum_{w\\in W(\\lambda,\\alpha)}t^{\\operatorname{asc}(w)},\\qquad\nR_j(\\lambda,\\alpha;t)=\\sum_{\\substack{w\\in W(\\lambda,\\alpha)\\\\ w_1=j}}t^{\\operatorname{asc}(w)}.\n$$\nFor every such $\\lambda$ and $\\alpha$, does $R(\\lambda,\\alpha;t)$ split over $\\mathbb R$ and do the nonzero polynomials in the sequence\n$$\nR_{\\lambda_1}(\\lambda,\\alpha;t),\\ R_{\\lambda_1-1}(\\lambda,\\alpha;t),\\ \\ldots,\\ R_1(\\lambda,\\alpha;t)\n$$\nform an interlacing sequence in the sense of Definitions 8 and 9?",
+      "title": "Multiset rook-Eulerian real-rootedness and interlacing on Ferrers boards (Alexandersson–Jal–Quemener, Conjecture 28)"
+    },
+    "zh": {
+      "contribution": "形式化陈述按严格相邻上升数统计不同的合格字，同时保留完整多项式的实根性，以及非零细分多项式按首字母降序的全对交错性。",
+      "credit": "Per Alexandersson、Aryaman Jal 与 Maena Quemener 在猜想 28 中提出两个断言。矩形情形的实根性归功于 Rodica Simion，交错性归功于 Ma 与 Pan。Trureturing 后来分别记录了两个断言的反例。",
+      "motivation": "原作者询问矩形棋盘上多重集欧拉多项式的实根性和按首字母细分后的交错性，是否在任意普通 Ferrers 棋盘的行长约束下仍成立。",
+      "statement": "设 $n\\ge 1$，Ferrers 棋盘的行长 $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ 满足 $1\\le\\lambda_1\\le\\cdots\\le\\lambda_n$。设 $\\alpha=(\\alpha_1,\\ldots,\\alpha_k)$ 是任意满足 $\\sum_{c=1}^k\\alpha_c=n$ 的非负整数向量。记 $W(\\lambda,\\alpha)$ 为所有符合给定重数和行长限制的字 $w=(w_1,\\ldots,w_n)$ 的集合。每个字母 $c\\in\\{1,\\ldots,k\\}$ 恰好出现 $\\alpha_c$ 次，且每个位置都有 $1\\le w_i\\le\\lambda_i$。令 $\\operatorname{asc}(w)=\\#\\{i:1\\le i<n,\\ w_i<w_{i+1}\\}$，并定义\n$$\nR(\\lambda,\\alpha;t)=\\sum_{w\\in W(\\lambda,\\alpha)}t^{\\operatorname{asc}(w)},\\qquad\nR_j(\\lambda,\\alpha;t)=\\sum_{\\substack{w\\in W(\\lambda,\\alpha)\\\\ w_1=j}}t^{\\operatorname{asc}(w)}.\n$$\n对所有这样的 $\\lambda$ 和 $\\alpha$，$R(\\lambda,\\alpha;t)$ 是否在 $\\mathbb R$ 上分裂，并且序列\n$$\nR_{\\lambda_1}(\\lambda,\\alpha;t),\\ R_{\\lambda_1-1}(\\lambda,\\alpha;t),\\ \\ldots,\\ R_1(\\lambda,\\alpha;t)\n$$\n中的非零多项式是否按原文定义 8 和 9 构成交错序列？",
+      "title": "Ferrers 棋盘上多重集车欧拉多项式的实根性与交错性（Alexandersson–Jal–Quemener 猜想 28）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020646-9AAD-AlexanderssonJalQuemenerMultisetRookEulerian",
+  "review_scope": {
+    "boundary_cases": "An empty word set gives the zero full polynomial, which splits under the explicit convention. No pair is tested if fewer than two refinements survive. A singleton surviving refinement equals the full polynomial by partitioning words by first label.",
+    "correspondence": {
+      "conclusion": "The full ascent polynomial splits over the reals and each earlier nonzero refinement in descending first-letter order interlaces each later nonzero refinement.",
+      "correspondence": "Words become distinct lists with one-based labels and zero-based positions, summation becomes a real-polynomial finset sum, and the ordered root inequalities use sorted multisets.",
+      "definitions": "The setup and equations ten and eleven are on page eleven, strict adjacent ascents are in Definition 5 on page four, and interlacing is in Definitions 8 and 9 on page six.",
+      "hypotheses": "The board is nonempty and straight with positive weakly increasing row lengths. Natural multiplicities sum to the number of rows, and repeated columns are allowed.",
+      "reviewer": "site-review-F3Z1Wynn0bt_N_8H7CsGtNLH2BU9wHLI48rLLYVRhwA",
+      "scope": "The target includes the full conjunction for ordinary Ferrers boards, with the archived convention on zero polynomials explicit. The paper refutes the skew extension separately in Remark 29.",
+      "source_statement": "Both assertions of Conjecture 28 and the descending sequence in equation fourteen are on page twelve of the fixed February 2025 preprint."
+    },
+    "dependencies": "The target imports Mathlib for finsets, permutation lists and polynomial operations. The separately cited Trureturing results are prior solutions and are not imported by the target.",
+    "domains": "Natural row sizes and alphabet sizes, finite row and letter index sets, natural row bounds and contents, and real polynomial coefficients give the paper's domains.",
+    "nonvacuity": "Examples 25 and 26 on page eleven have twelve admissible words, two nonzero refinements and a nonconstant full polynomial on the declared domain.",
+    "preparer": "site-publication-ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
+    "reviewer": "site-review-F3Z1Wynn0bt_N_8H7CsGtNLH2BU9wHLI48rLLYVRhwA",
+    "source_sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b",
+    "target_digest": "1baa80d5ec6eb919473e901fae098769d7c372004ec8293346aa254ce668008f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Per Alexandersson",
+      "Aryaman Jal",
+      "Maena Quemener"
+    ],
+    "locator": "§3.3, Conjecture 28 and (14), printed and PDF p. 12, both the real-rootedness and interlacing assertions.",
+    "path": "README.md",
+    "prior_credit": "The authors cite Simion for full-polynomial real-rootedness on rectangular boards and Ma–Pan, Theorem 1.11, for the rectangular interlacing assertion. The fixed TrureTuring revision records a refutation of the conjunction via interlacing and an independent refutation of the full-polynomial clause.",
+    "revision": "ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
+    "sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b"
+  },
+  "source_digest": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b",
+  "sources": {
+    "README.md": {
+      "sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The distinct words of content `α` whose letters fit the row bounds `lam`. -/\ndef MultisetRookEulerian.W {n k : ℕ} (lam : Fin n → ℕ) (α : Fin k → ℕ) :\n    Finset (List ℕ) :=\n  (((List.finRange k).flatMap\n    (fun c => List.replicate (α c) (c.val + 1))).permutations'.toFinset).filter\n    (fun w => ∀ i : Fin n, 0 < w.getD i.val 0 ∧ w.getD i.val 0 ≤ lam i)\n\n/-- The number of strict ascents between consecutive letters. -/\ndef MultisetRookEulerian.asc (w : List ℕ) : ℕ :=\n  ((Finset.range (w.length - 1)).filter (fun i => w.getD i 0 < w.getD (i + 1) 0)).card\n\n/-- The full ascent-generating polynomial, equation (10). -/\nnoncomputable def MultisetRookEulerian.R {n k : ℕ} (lam : Fin n → ℕ)\n    (α : Fin k → ℕ) : ℝ[X] :=\n  ∑ w ∈ MultisetRookEulerian.W lam α, X ^ MultisetRookEulerian.asc w\n\n/-- The first-letter refinement, equation (11). -/\nnoncomputable def MultisetRookEulerian.Rj {n k : ℕ} (lam : Fin n → ℕ)\n    (α : Fin k → ℕ) (j : ℕ) : ℝ[X] :=\n  ∑ w ∈ (MultisetRookEulerian.W lam α).filter (fun w => w.getD 0 0 = j),\n    X ^ MultisetRookEulerian.asc w\n\n/-- Definition 8, with the roots listed in decreasing order and with multiplicity. -/\nnoncomputable def MultisetRookEulerian.Interlaces (f g : ℝ[X]) : Prop :=\n  0 < f.leadingCoeff ∧ 0 < g.leadingCoeff ∧ f.Splits ∧ g.Splits ∧\n    (∀ x ∈ f.roots, x ≤ 0) ∧ (∀ x ∈ g.roots, x ≤ 0) ∧\n    (g.natDegree = f.natDegree ∨ g.natDegree = f.natDegree + 1) ∧\n    ∀ i : ℕ, i < f.roots.card →\n      (f.roots.sort (· ≥ ·)).getD i 0 ≤ (g.roots.sort (· ≥ ·)).getD i 0 ∧\n      (i + 1 < g.roots.card →\n        (g.roots.sort (· ≥ ·)).getD (i + 1) 0 ≤ (f.roots.sort (· ≥ ·)).getD i 0)\n\n/-- Both assertions of Conjecture 28 for straight Ferrers boards. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (lam : Fin n → ℕ) (α : Fin k → ℕ) (hn : 0 < n),\n    (∀ i, 0 < lam i) → Monotone lam → (∑ c, α c) = n →\n      (MultisetRookEulerian.R lam α).Splits ∧\n      ∀ p q : ℕ, 1 ≤ q → q < p → p ≤ lam ⟨0, hn⟩ →\n        MultisetRookEulerian.Rj lam α p ≠ 0 → MultisetRookEulerian.Rj lam α q ≠ 0 →\n        MultisetRookEulerian.Interlaces\n          (MultisetRookEulerian.Rj lam α p) (MultisetRookEulerian.Rj lam α q)\n",
+    "state": "preparing",
+    "target_digest": "1baa80d5ec6eb919473e901fae098769d7c372004ec8293346aa254ce668008f"
+  },
+  "target_id": "proposition"
+}

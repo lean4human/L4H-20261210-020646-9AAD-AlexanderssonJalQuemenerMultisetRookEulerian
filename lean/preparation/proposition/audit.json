@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One row is allowed. Individual multiplicities may be zero. The empty alphabet cannot meet the positive total-content condition.",
+      "clause": "straight-ferrers-and-content",
+      "conclusion": "The displayed implication binds the shared domain for both the full splitting assertion and the ordered-pair refinement assertion.",
+      "definitions": "Finite row and letter index types encode the paper's finite tuples. Natural row lengths and natural multiplicities encode the integer values in the source.",
+      "dependencies": "Finite indexing, monotonicity and natural-number summation use Mathlib, with positivity built into natural content and explicit for the rows.",
+      "hypotheses": "Every row length is positive, rows are weakly increasing, and the multiplicities are nonnegative and sum to the number of rows.",
+      "nonvacuity": "Example 25 gives the positive straight board with rows two, two, two, three, three and content two, two, one.",
+      "quantifiers": "Every positive row count and every finite alphabet size is quantified, followed by every row-bound function and every content function of those sizes.",
+      "scope_and_credit": "The straight-board domain comes from the paper's partition order on page one, the setup on page eleven and the restriction in Conjecture 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Labels with zero content add no letters. Repeated labels remain allowed, and an impossible board-content pair yields the empty finset.",
+      "clause": "admissible-words",
+      "conclusion": "The filter retains precisely the fixed-content words whose positive letters do not exceed their corresponding row bounds.",
+      "definitions": "The content list repeats each positive label as prescribed, permutation enumerates all rearrangements, and converting to a finset leaves each distinct word once.",
+      "dependencies": "The definition uses Mathlib finite lists, repetition, permutations and a finset filter. The content length makes the index translation valid.",
+      "hypotheses": "The total content equals the row count, so every inspected list position exists and default lookup is immaterial.",
+      "nonvacuity": "Example 25 has thirty words of the prescribed content before the fit filter and twelve admissible words after it.",
+      "quantifiers": "A word is admitted exactly when it has the specified content and the fit test succeeds at every row index.",
+      "scope_and_credit": "Section 3.3 on page eleven defines words for skew boards. Conjecture 28 specializes to straight boards, where the omitted row bounds are zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter word has no adjacent index and contributes exponent zero. Equal adjacent letters do not contribute an ascent.",
+      "clause": "strict-adjacent-ascents",
+      "conclusion": "The same strict adjacent ascent count appears as the exponent in both polynomials, with the Lean index shifted down by one.",
+      "definitions": "The cardinality of the range filter is exactly the number of consecutive letter pairs in strict increasing order.",
+      "dependencies": "The statistic uses Mathlib finite ranges, natural strict order, list lookup and cardinality, independently of the interlacing predicate.",
+      "hypotheses": "For a word of the required length the range ensures both consecutive positions exist. Neither lookup uses its default.",
+      "nonvacuity": "The word one, two, one, two, three in Example 25 has three strict adjacent ascents, while equal letters can also occur in admitted words.",
+      "quantifiers": "For every admitted word the definition counts all adjacent indices before its last position once each.",
+      "scope_and_credit": "Definition 5 on page four extends ascents to words with the strict adjacent comparison. Example 25 exhibits exactly this use.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No admissible word gives the zero polynomial. A word with no ascent contributes one, and equal exponent contributions add.",
+      "clause": "full-word-sum",
+      "conclusion": "The Lean polynomial is exactly the full generating polynomial in equation ten, with the abstract indeterminate standing for the paper's variable.",
+      "definitions": "The real polynomial is the sum of unit monomials whose exponents are the strict adjacent ascent counts.",
+      "dependencies": "This definition depends on the fixed-content word finset and adjacent ascent statistic, and uses the Mathlib real polynomial ring.",
+      "hypotheses": "The finset already enforces the fixed content and the row fit. The sum has no extra constraint on the word or its coefficient.",
+      "nonvacuity": "The nonempty word set in Example 25 gives the nonconstant polynomial reported in Example 26 on page eleven.",
+      "quantifiers": "The sum includes every distinct admissible word for the given board and content, regardless of its first letter.",
+      "scope_and_credit": "Equation ten on page eleven defines the full polynomial used in the first assertion of the original Conjecture 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A label that cannot occur first produces an empty sum and hence a zero refinement, including when its multiplicity is zero.",
+      "clause": "first-letter-refinement",
+      "conclusion": "This is the refinement in equation eleven, with the same polynomial variable and weights as in equation ten.",
+      "definitions": "A filter on the first list entry restricts the full word finset, while the exponent still counts all adjacent ascents in the original word.",
+      "dependencies": "The refinement uses the full admissible-word finset, its same adjacent ascent statistic and the same polynomial ring.",
+      "hypotheses": "A positive row count ensures the first position exists. The first row bounds the first letter and no additional placement rule is imposed.",
+      "nonvacuity": "In Example 25, words can begin with one or two, so at least two first-letter refinements are nonzero.",
+      "quantifiers": "For every letter index the refinement sums over exactly the words whose first letter equals that index.",
+      "scope_and_credit": "The first-entry refinement is defined on page eleven immediately above equation eleven. It is the object in equation fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen statement expressly takes an empty sum to be zero and treats zero as splitting, in agreement with the Lean predicate.",
+      "clause": "full-real-rootedness",
+      "conclusion": "The first conjunct asserts splitting of the complete word sum, without assuming any interlacing or nonvanishing.",
+      "definitions": "Splitting over the real field expresses real-rootedness of the full real polynomial, with roots counted with their multiplicities.",
+      "dependencies": "Equation ten is represented by the Lean full sum. Mathlib splitting is taken in the ambient real coefficient field.",
+      "hypotheses": "Only the positive weakly increasing straight-board bounds and the nonnegative content with the correct total are used.",
+      "nonvacuity": "Examples 25 and 26 supply a nonconstant full polynomial on this domain, and the clause quantifies far beyond that instance.",
+      "quantifiers": "The full polynomial is required to split for every board and content satisfying the shared universally quantified conditions.",
+      "scope_and_credit": "This is the first sentence of the original Conjecture 28, a generalization from Simion's rectangular result to straight Ferrers boards.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero refinements are omitted under the archived convention. A singleton surviving refinement is the full sum itself, so the first conjunct supplies its required splitting.",
+      "clause": "descending-all-pairs",
+      "conclusion": "The second conjunct requires the earlier refinement to interlace the later one for every eligible pair in the descending sequence.",
+      "definitions": "An earlier entry has greater first-letter label and is the left polynomial in the ordered interlacing relation.",
+      "dependencies": "The ordering comes from equation fourteen, the all-pairs property from Definition 9 and the interlacing predicate from Definition 8.",
+      "hypotheses": "Both labels are positive and at most the first row length, the left label exceeds the right label, and both refinements are nonzero.",
+      "nonvacuity": "Example 25 makes the refinements for first letters two and one both nonzero, so the pair obligation applies to them.",
+      "quantifiers": "Every pair of distinct surviving indices is compared in the order of equation fourteen, including pairs with intervening indices.",
+      "scope_and_credit": "This is the second assertion of Conjecture 28 on page twelve. The nonzero guards follow issue 12894 and state a convention the paper leaves implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree-zero members have no roots to compare, equal degrees omit the last next-root comparison, and repeated roots are kept with weak inequalities.",
+      "clause": "interlacing-root-order",
+      "conclusion": "Each left root is at most the corresponding right root and at least the next right root whenever the latter exists.",
+      "definitions": "Positive leading coefficients, splitting and nonpositive roots accompany decreasing lists of roots that retain repeated roots.",
+      "dependencies": "Mathlib leading coefficients, the splitting predicate, root multisets and decreasing sorting realize Definition 8. The index guards keep each queried entry valid.",
+      "hypotheses": "The right degree equals the left degree or exceeds it by one. Splitting and positivity identify each list length with its degree.",
+      "nonvacuity": "For nonconstant eligible refinements, as in Example 25, this clause imposes comparisons of actual roots in addition to the degree checks.",
+      "quantifiers": "The predicate applies to each ordered pair of nonzero refinements and compares every valid root index of its left member.",
+      "scope_and_credit": "The orientation and terminal upper bound come directly from Definition 8 on page six, with the shift from one-based roots to zero-based list positions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37193f7c8c0fcab2ad679960a27f4c252ae335f3ec46506d8454ce70336b09d4",
+  "repository": "lean4human/L4H-20261210-020646-9AAD-AlexanderssonJalQuemenerMultisetRookEulerian",
+  "reviewer_operation": "site-review-F3Z1Wynn0bt_N_8H7CsGtNLH2BU9wHLI48rLLYVRhwA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked both assertions of Conjecture 28 and equation fourteen against the straight-board domain, the word definition, equations ten and eleven, and Definitions 5, 8 and 9. Every assertion has a frozen manuscript and Lean anchor. The full sum allows zero under the declared convention. The second assertion uses all pairs in decreasing first-letter order after dropping zero refinements, as the archived interpretation specifies. If only one refinement survives, the first assertion covers its real-rootedness because that refinement equals the full sum. The rectangular results and the skew counterexample in the original paper do not settle the straight-board conjecture. The two Trureturing refutations are later contributions.",
+  "source_digest": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b",
+  "target_id": "proposition"
+}

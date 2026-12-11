@@ -24,6 +24,30 @@
           "value": "猜想询问矩形棋盘上多重集欧拉多项式的实根性以及首字母细分多项式的交错性，是否在一般 Ferrers 行长约束下仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty word set gives the zero full polynomial, which splits under the explicit convention. No pair is tested if fewer than two refinements survive. A singleton surviving refinement equals the full polynomial by partitioning words by first label.",
+        "correspondence": {
+          "conclusion": "The full ascent polynomial splits over the reals and each earlier nonzero refinement in descending first-letter order interlaces each later nonzero refinement.",
+          "correspondence": "Words become distinct lists with one-based labels and zero-based positions, summation becomes a real-polynomial finset sum, and the ordered root inequalities use sorted multisets.",
+          "definitions": "The setup and equations ten and eleven are on page eleven, strict adjacent ascents are in Definition 5 on page four, and interlacing is in Definitions 8 and 9 on page six.",
+          "hypotheses": "The board is nonempty and straight with positive weakly increasing row lengths. Natural multiplicities sum to the number of rows, and repeated columns are allowed.",
+          "reviewer": "site-review-F3Z1Wynn0bt_N_8H7CsGtNLH2BU9wHLI48rLLYVRhwA",
+          "scope": "The target includes the full conjunction for ordinary Ferrers boards, with the archived convention on zero polynomials explicit. The paper refutes the skew extension separately in Remark 29.",
+          "source_statement": "Both assertions of Conjecture 28 and the descending sequence in equation fourteen are on page twelve of the fixed February 2025 preprint."
+        },
+        "dependencies": "The target imports Mathlib for finsets, permutation lists and polynomial operations. The separately cited Trureturing results are prior solutions and are not imported by the target.",
+        "domains": "Natural row sizes and alphabet sizes, finite row and letter index sets, natural row bounds and contents, and real polynomial coefficients give the paper's domains.",
+        "evidence": {
+          "audit_sha256": "68b62c32d0d767bbe19659d4937fb1bf64065990cc455c35ac5567f40418bf5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37193f7c8c0fcab2ad679960a27f4c252ae335f3ec46506d8454ce70336b09d4"
+        },
+        "nonvacuity": "Examples 25 and 26 on page eleven have twelve admissible words, two nonzero refinements and a nonconstant full polynomial on the declared domain.",
+        "preparer": "site-publication-ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
+        "reviewer": "site-review-F3Z1Wynn0bt_N_8H7CsGtNLH2BU9wHLI48rLLYVRhwA",
+        "source_sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b",
+        "target_digest": "1baa80d5ec6eb919473e901fae098769d7c372004ec8293346aa254ce668008f"
+      },
       "source": {
         "authors": [
           "Per Alexandersson",
@@ -36,7 +60,7 @@
         "revision": "ac39f9b74dc73ba1e737e0bc96168eb4811eb79d",
         "sha256": "ebe0478ede164da733eeb74f0efc83d6f74d5b2ea004435521902ed7f1095e2b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1baa80d5ec6eb919473e901fae098769d7c372004ec8293346aa254ce668008f"
     }
   }
